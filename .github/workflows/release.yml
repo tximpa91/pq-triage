@@ -21,7 +21,7 @@ jobs:
             echo "::error::The tag is $TAG but Cargo.toml says $version."
             exit 1
           fi
-          for file in .claude-plugin/plugin.json .cursor-plugin/plugin.json .antigravity-plugin/plugin.json; do
+          for file in .claude-plugin/plugin.json .codex-plugin/plugin.json .cursor-plugin/plugin.json .antigravity-plugin/plugin.json; do
             found=$(jq -r .version "$file")
             if [ "$found" != "$version" ]; then
               echo "::error::Cargo.toml says $version but $file says $found."

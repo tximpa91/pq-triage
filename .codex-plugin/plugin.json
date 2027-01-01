@@ -1,0 +1,21 @@
+{
+  "name": "pq-triage",
+  "version": "0.2.0",
+  "description": "Checks a repository or a live app for post-quantum readiness and sorts findings into change now, plan for later and leave alone.",
+  "author": { "name": "Luis Angel Parada", "url": "https://github.com/tximpa91" },
+  "homepage": "https://github.com/tximpa91/pq-triage",
+  "repository": "https://github.com/tximpa91/pq-triage",
+  "license": "MIT",
+  "keywords": ["post-quantum", "cryptography", "security", "tls"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "pq-triage",
+    "shortDescription": "Post-quantum readiness triage",
+    "longDescription": "Checks a repository or a live app for post-quantum readiness and sorts findings into change now, plan for later and leave alone. The skill runs the pq-triage command-line program, reads the code around each finding before it reports, and says what was not read.",
+    "developerName": "Luis Angel Parada",
+    "category": "Developer Tools",
+    "capabilities": [],
+    "websiteURL": "https://github.com/tximpa91/pq-triage",
+    "defaultPrompt": ["Is this repo ready for post-quantum cryptography?"]
+  }
+}
