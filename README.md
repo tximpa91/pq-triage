@@ -22,7 +22,11 @@ LEAVE ALONE (4)
 
 ## Install
 
-You need [Rust](https://rustup.rs) 1.90 or later and a C compiler.
+Download the build for your system from the [latest release](https://github.com/tximpa91/pq-triage/releases/latest). There are builds for Mac, Linux and Windows. Unpack it and put `pq-triage` somewhere on your `PATH`.
+
+A Mac may block the first run, because the build is not signed by Apple. Allow it once with `xattr -d com.apple.quarantine pq-triage`.
+
+Or build it yourself. You need [Rust](https://rustup.rs) 1.90 or later and a C compiler.
 
 ```bash
 cargo install --git https://github.com/tximpa91/pq-triage
