@@ -13,13 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.13"
+      - run: cargo build --locked --release --quiet
       - name: Check
         env:
           TARGET: ${{ inputs.host }}
         run: |
           set -o pipefail
-          python3 pq_triage.py live -- "$TARGET" | tee result.txt
+          ./target/release/pq-triage live -- "$TARGET" | tee result.txt
           { echo '```'; cat result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
