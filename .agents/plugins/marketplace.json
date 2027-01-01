@@ -1,0 +1,12 @@
+{
+  "name": "tximpa91",
+  "interface": { "displayName": "Tools by Luis Angel Parada" },
+  "plugins": [
+    {
+      "name": "pq-triage",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}

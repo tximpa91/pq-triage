@@ -137,6 +137,13 @@ Before Claude Code 2.1.275, use two steps:
 /plugin install pq-triage@tximpa91
 ```
 
+Codex:
+
+```
+codex plugin marketplace add tximpa91/pq-triage
+codex plugin add pq-triage@tximpa91
+```
+
 Antigravity:
 
 ```
