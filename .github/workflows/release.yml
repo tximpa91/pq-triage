@@ -1,0 +1,79 @@
+name: release
+on:
+  push:
+    tags: ["v*.*.*"]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: The tag must match the version in Cargo.toml
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(cargo metadata --locked --no-deps --format-version 1 | jq -r '.packages[0].version')
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::The tag is $TAG, but Cargo.toml says version $version."
+            exit 1
+          fi
+  build:
+    needs: version
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - { name: macos-arm64, os: macos-latest }
+          - { name: macos-x64, os: macos-26-intel }
+          # The oldest Ubuntu on offer, so the download also runs where the C library is older.
+          - { name: linux-x64, os: ubuntu-22.04 }
+          - { name: linux-arm64, os: ubuntu-22.04-arm }
+          - { name: windows-x64, os: windows-latest }
+    env:
+      PACKAGE: pq-triage-${{ github.ref_name }}-${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: cargo build --locked --release
+      - name: Pack
+        run: |
+          mkdir "$PACKAGE"
+          cp README.md LICENSE "$PACKAGE"
+          if [ "$RUNNER_OS" = Windows ]; then
+            cp target/release/pq-triage.exe "$PACKAGE"
+            7z a "$PACKAGE.zip" "$PACKAGE"
+          else
+            cp target/release/pq-triage "$PACKAGE"
+            tar -czf "$PACKAGE.tar.gz" "$PACKAGE"
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            *.tar.gz
+            *.zip
+          if-no-files-found: error
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          sha256sum pq-triage-* > SHA256SUMS
+          # A tag such as v1.0.0-rc.1 is a pre-release.
+          if [[ "$TAG" == *-* ]]; then kind=--prerelease; else kind=--latest; fi
+          gh release create "$TAG" --verify-tag --title "$TAG" --generate-notes "$kind" pq-triage-* SHA256SUMS

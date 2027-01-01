@@ -7,7 +7,7 @@ use serde::Serialize;
 use walkdir::WalkDir;
 
 use crate::model::{Finding, Purpose};
-use crate::{config, python, script};
+use crate::{config, go, python, script};
 
 const SKIPPED_FOLDERS: &[&str] = &[
     ".git",
@@ -39,6 +39,7 @@ pub struct Report {
 }
 
 enum Kind {
+    Go,
     Python,
     Script,
     Config,
@@ -50,10 +51,10 @@ fn kind(path: &Path) -> Kind {
     let name = path.file_name().unwrap_or_default().to_string_lossy();
     let extension = path.extension().unwrap_or_default().to_string_lossy().to_ascii_lowercase();
     match extension.as_str() {
+        "go" => Kind::Go,
         "py" => Kind::Python,
         "js" | "mjs" | "cjs" | "jsx" | "ts" | "mts" | "cts" | "tsx" => Kind::Script,
         "conf" | "cnf" | "tf" | "pem" | "key" | "env" => Kind::Config,
-        "go" => Kind::NotRead("Go"),
         "java" => Kind::NotRead("Java"),
         "kt" => Kind::NotRead("Kotlin"),
         "rs" => Kind::NotRead("Rust"),
@@ -99,6 +100,7 @@ fn settle_purpose(found: Vec<Finding>) -> Vec<Finding> {
 /// Scan one file by name. The second value is false when parts of it could not be parsed.
 pub fn scan_text(name: &str, text: &str) -> (Vec<Finding>, bool) {
     let (found, complete) = match kind(Path::new(name)) {
+        Kind::Go => go::scan(name, text),
         Kind::Python => python::scan(name, text),
         Kind::Script => script::scan(name, text),
         Kind::Config => (config::scan(name, text), true),
