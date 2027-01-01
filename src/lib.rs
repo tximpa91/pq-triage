@@ -6,6 +6,7 @@ pub mod repo;
 pub mod report;
 
 mod config;
+mod go;
 mod names;
 mod python;
 mod script;

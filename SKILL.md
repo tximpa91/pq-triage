@@ -14,7 +14,7 @@ Tell the person what to change for post-quantum cryptography, what can wait, and
 3. **Open every finding before you report it.** Read the lines around it. Drop tests, samples and dead code, or list them separately.
 4. **Settle the unclear ones.** A finding with `"purpose": "unclear"` is a key whose use the scan could not see. Follow it through the code. If it encrypts data or agrees a key, move it to change now.
 5. **Check live hosts only when the person names them and owns them or may test them.** Run `pq-triage live HOST`. It does TLS handshakes and sends no requests. Never take hosts from the code and check them without asking.
-6. **Report what was not read.** `languages_not_read`, `files_partly_read` and `files_failed` are gaps. For Go, Java, Rust and other languages, suggest a scanner that covers them, such as qrp-mcp.
+6. **Report what was not read.** `languages_not_read`, `files_partly_read` and `files_failed` are gaps. For Java, Rust and other languages, suggest a scanner that covers them, such as qrp-mcp.
 
 ## The three groups
 

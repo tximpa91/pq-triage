@@ -47,15 +47,17 @@ Data encrypted with RSA or ECDH today can be recorded and opened once a large qu
 
 ## What it reads
 
-- **Python, JavaScript and TypeScript**, through their syntax trees, so comments, names and text do not trigger it
+- **Python, JavaScript, TypeScript and Go**, through their syntax trees, so comments, names and text do not trigger it
 - **nginx, Apache, SSH and Terraform** settings, and private keys left in files
 - **Live TLS**: which key exchange the server picks, and the certificate key type
+
+In Go it knows `crypto/rsa`, `ecdsa`, `ecdh`, `ed25519` and `mlkem`, the golang-jwt, go-jose and jwx token packages, and `CurvePreferences` in a `tls.Config`.
 
 The live check opens three connections. Two send a ClientHello with an empty key share, so a TLS 1.3 server has to answer with the group it wants. The third completes a handshake to read the certificate. It never sends a request.
 
 ## What it does not do
 
-- It does not read Go, Java, Rust or other languages yet. It counts those files and says so. [qrp-mcp](https://github.com/StanimirTenev/qrp-mcp) covers more and scored very well in [pqc-bench](https://github.com/tximpa91/pqc-bench).
+- It does not read Java, Rust or other languages yet. It counts those files and says so. [qrp-mcp](https://github.com/StanimirTenev/qrp-mcp) covers more and scored very well in [pqc-bench](https://github.com/tximpa91/pqc-bench).
 - It does not read dependencies or public keys, or follow a value from one file to another.
 - It does not show what a load balancer or CDN does for traffic it forwards to your servers. Check the origin as a separate host.
 - A clean result means these checks found nothing. It is not proof of safety.
