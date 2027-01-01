@@ -1,6 +1,8 @@
 ---
 name: pq-triage
 description: Checks a repository or a live app for post-quantum readiness and sorts findings into change now, plan for later and leave alone. Use for quantum-safe, PQC, ML-KEM or RSA migration questions.
+license: MIT
+compatibility: Needs the pq-triage command-line program. The live check needs network access.
 ---
 
 # pq-triage

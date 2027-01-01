@@ -1,0 +1,10 @@
+{
+  "name": "pq-triage",
+  "version": "0.2.0",
+  "description": "Checks a repository or a live app for post-quantum readiness and sorts findings into change now, plan for later and leave alone.",
+  "author": { "name": "Luis Angel Parada" },
+  "homepage": "https://github.com/tximpa91/pq-triage",
+  "repository": "https://github.com/tximpa91/pq-triage",
+  "license": "MIT",
+  "keywords": ["post-quantum", "cryptography", "security", "tls"]
+}
