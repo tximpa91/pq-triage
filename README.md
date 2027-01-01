@@ -26,6 +26,8 @@ NOT READ: 1 Java files
 
 A scan reads your code and never runs it. Nothing is sent anywhere.
 
+It is a command-line program. It also comes as a [skill for coding agents](#use-it-as-an-agent-skill), which tells the agent how to run it and how to check what it finds.
+
 ## Install
 
 ### Download
@@ -74,6 +76,78 @@ pq-triage live example.com              # only hosts you own or may test
 pq-triage scan . --format json
 pq-triage scan . --fail-on change_now   # exit 1 in CI
 ```
+
+## Use it as an agent skill
+
+This repo also holds one skill for coding agents, in [skills/pq-triage](skills/pq-triage/SKILL.md). It is written in the [Agent Skills](https://agentskills.io) format, which Claude Code, Cursor, Codex, Antigravity, Gemini CLI, GitHub Copilot and many other agents read.
+
+The skill tells the agent to run the scan, open each finding and read the code around it before reporting, settle the unclear ones, and say what was not read.
+
+The skill runs the `pq-triage` program, so [install](#install) that too. When it is missing, the agent asks before it installs anything.
+
+### Any agent
+
+With Node.js, run this in your project. It asks which agents to install for:
+
+```
+npx skills add tximpa91/pq-triage
+```
+
+Or name the agents, and add `-g` to install for all your projects:
+
+```
+npx skills add tximpa91/pq-triage -a cursor -a codex -a antigravity
+```
+
+With the GitHub CLI:
+
+```
+gh skill install tximpa91/pq-triage pq-triage --agent cursor
+```
+
+Use `--agent codex`, `--agent antigravity` or another name from `gh skill install --help`, and `--scope user` to install for all your projects.
+
+### By hand
+
+A skill is a folder with a `SKILL.md` file. Copy `skills/pq-triage` to the place your agent reads:
+
+| Agent | In one project | For all your projects |
+| --- | --- | --- |
+| Cursor | `.agents/skills/pq-triage/` | `~/.cursor/skills/pq-triage/` |
+| Codex | `.agents/skills/pq-triage/` | `~/.agents/skills/pq-triage/` |
+| Antigravity | `.agents/skills/pq-triage/` | `~/.gemini/config/skills/pq-triage/` |
+| Claude Code | `.claude/skills/pq-triage/` | `~/.claude/skills/pq-triage/` |
+
+Most other agents read `.agents/skills/` as well.
+
+### As a plugin
+
+The repo is also a plugin for the agents that install plugins from GitHub.
+
+Claude Code:
+
+```
+/plugin install pq-triage --marketplace tximpa91/pq-triage
+```
+
+Before Claude Code 2.1.275, use two steps:
+
+```
+/plugin marketplace add tximpa91/pq-triage
+/plugin install pq-triage@tximpa91
+```
+
+Antigravity:
+
+```
+agy plugin install https://github.com/tximpa91/pq-triage
+```
+
+Cursor: open Customize, choose From GitHub Repository and give `https://github.com/tximpa91/pq-triage`.
+
+### Use it
+
+Ask in your own words, for example "Is this repo ready for post-quantum cryptography?" You can also call the skill by name: type `/` and pick `pq-triage` in Claude Code, Cursor and Antigravity, or type `$pq-triage` in Codex.
 
 ## Examples
 
@@ -147,10 +221,6 @@ $ pq-triage scan api --format json
 ### Double-click on a Mac
 
 Clone this repo and double-click `check.command`. It asks for a website or a folder and saves the answer in `last-result.txt`. It uses the installed `pq-triage`, or builds one with Rust the first time.
-
-### Use it from an agent
-
-[SKILL.md](SKILL.md) turns it into an agent skill. Copy that file to `.claude/skills/pq-triage/`. It tells the agent to run the scan, open each finding and read the code around it before reporting, and to say what was not read.
 
 ## How it works
 

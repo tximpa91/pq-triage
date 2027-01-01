@@ -1,0 +1,12 @@
+{
+  "name": "tximpa91",
+  "owner": { "name": "Luis Angel Parada" },
+  "metadata": { "description": "Tools by Luis Angel Parada" },
+  "plugins": [
+    {
+      "name": "pq-triage",
+      "source": "./",
+      "description": "Checks a repository or a live app for post-quantum readiness and sorts findings into change now, plan for later and leave alone."
+    }
+  ]
+}

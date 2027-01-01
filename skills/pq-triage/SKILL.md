@@ -1,6 +1,8 @@
 ---
 name: pq-triage
 description: Checks a repository or a live app for post-quantum readiness and sorts findings into change now, plan for later and leave alone. Use for quantum-safe, PQC, ML-KEM or RSA migration questions.
+license: MIT
+compatibility: Needs the pq-triage command-line program. The live check needs network access.
 ---
 
 # pq-triage
@@ -9,7 +11,7 @@ Tell the person what to change for post-quantum cryptography, what can wait, and
 
 ## Steps
 
-1. **Get the tool.** Run `pq-triage --version`. If it is missing, ask before you install it with `cargo install --git https://github.com/tximpa91/pq-triage`.
+1. **Get the tool.** Run `pq-triage --version`. If it is missing, ask before you install it. Use the build for this system from https://github.com/tximpa91/pq-triage/releases/latest. When there is none, use `cargo install --git https://github.com/tximpa91/pq-triage`.
 2. **Scan the code.** Run `pq-triage scan PATH --format json`. It reads files and never runs them.
 3. **Open every finding before you report it.** Read the lines around it. Drop tests, samples and dead code, or list them separately.
 4. **Settle the unclear ones.** A finding with `"purpose": "unclear"` is a key whose use the scan could not see. Follow it through the code. If it encrypts data or agrees a key, move it to change now.
