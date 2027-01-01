@@ -1,0 +1,25 @@
+name: live check
+on:
+  workflow_dispatch:
+    inputs:
+      host:
+        description: A site you own or may test
+        default: luisangelparada.com
+        required: true
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check
+        env:
+          TARGET: ${{ inputs.host }}
+        run: |
+          set -o pipefail
+          python3 pq_triage.py live -- "$TARGET" | tee result.txt
+          { echo '```'; cat result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

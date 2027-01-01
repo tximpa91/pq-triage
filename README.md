@@ -1,0 +1,63 @@
+# pq-triage
+
+Post-quantum scanners give you a long list. pq-triage tells you which items matter now, which can wait, and which to leave alone.
+
+```
+$ python3 pq_triage.py scan path/to/repo
+
+CHANGE NOW (2)
+  Use hybrid key exchange (X25519MLKEM768 in TLS, ML-KEM elsewhere).
+    deploy/nginx.conf:12  TLS groups, allows only classical groups: X25519
+    src/pairing.ts:5  ECDH, calls createECDH
+
+PLAN FOR LATER (1)
+  List it with its owner and lifetime. Move to ML-DSA when your libraries and partners support it.
+    src/tokens.py:10  RSA, token signed or checked with RS256
+
+LEAVE ALONE (4)
+  HMAC: 3
+  symmetric cipher: 1
+```
+
+## Use
+
+One file, Python 3.9+, no dependencies.
+
+```bash
+python3 pq_triage.py scan path/to/repo
+python3 pq_triage.py live example.com      # only hosts you own or may test
+python3 pq_triage.py scan . --format json
+python3 pq_triage.py scan . --fail-on change_now   # exit 1 in CI
+```
+
+On a Mac you can double-click `check.command`. It asks for a website or a folder and saves the answer in `last-result.txt`.
+
+It also works as an agent skill: put this folder in `.claude/skills/`. [SKILL.md](SKILL.md) tells the agent to read each finding before reporting it.
+
+## Why three groups
+
+Data encrypted with RSA or ECDH today can be recorded and opened once a large quantum computer exists. That makes key exchange and encryption urgent. A signature only has to hold while someone still checks it, so tokens, certificates and logins can be planned. AES, HMAC and password hashes do not need replacing for this.
+
+## What it reads
+
+- **Python**, through the syntax tree, so comments, names and text do not trigger it
+- **JavaScript and TypeScript**, with a small tokenizer that skips comments and text
+- **nginx, Apache, SSH and Terraform** settings, and private keys left in files
+- **Live TLS**: which key exchange the server picks, and the certificate key type
+
+## What it does not do
+
+- It does not read Go, Java, Rust or other languages. It counts those files and says so. [qrp-mcp](https://github.com/StanimirTenev/qrp-mcp) covers more and scored very well in [pqc-bench](https://github.com/tximpa91/pqc-bench).
+- It does not read dependencies or public keys, or follow a value from one file to another.
+- It does not show what a load balancer or CDN does for traffic it forwards to your servers. Check the origin as a separate host.
+- A clean result means these checks found nothing. It is not proof of safety.
+
+## Tests
+
+```bash
+pip install pytest && pytest
+```
+
+The live tests start local TLS servers and need Node.js built with OpenSSL 3.5 or later. They are skipped without it.
+
+MIT licence.

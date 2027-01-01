@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pq-triage"
+version = "0.1.0"
+description = "What to change for post-quantum cryptography, and what to leave alone"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+
+[project.scripts]
+pq-triage = "pq_triage:main"
+
+[tool.setuptools]
+py-modules = ["pq_triage"]
