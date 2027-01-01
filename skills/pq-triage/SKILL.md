@@ -9,7 +9,7 @@ Tell the person what to change for post-quantum cryptography, what can wait, and
 
 ## Steps
 
-1. **Get the tool.** Run `pq-triage --version`. If it is missing, ask before you install it with `cargo install --git https://github.com/tximpa91/pq-triage`.
+1. **Get the tool.** Run `pq-triage --version`. If it is missing, ask before you install it. Use the build for this system from https://github.com/tximpa91/pq-triage/releases/latest. When there is none, use `cargo install --git https://github.com/tximpa91/pq-triage`.
 2. **Scan the code.** Run `pq-triage scan PATH --format json`. It reads files and never runs them.
 3. **Open every finding before you report it.** Read the lines around it. Drop tests, samples and dead code, or list them separately.
 4. **Settle the unclear ones.** A finding with `"purpose": "unclear"` is a key whose use the scan could not see. Follow it through the code. If it encrypts data or agrees a key, move it to change now.

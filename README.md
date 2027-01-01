@@ -26,6 +26,8 @@ NOT READ: 1 Java files
 
 A scan reads your code and never runs it. Nothing is sent anywhere.
 
+It is a command-line program. It also comes as a [skill for coding agents](#use-it-as-an-agent-skill), which tells the agent how to run it and how to check what it finds.
+
 ## Install
 
 ### Download
@@ -74,6 +76,29 @@ pq-triage live example.com              # only hosts you own or may test
 pq-triage scan . --format json
 pq-triage scan . --fail-on change_now   # exit 1 in CI
 ```
+
+## Use it as an agent skill
+
+This repo is also a plugin for coding agents. It holds one skill, in [skills/pq-triage](skills/pq-triage/SKILL.md). The skill tells the agent to run the scan, open each finding and read the code around it before reporting, settle the unclear ones, and say what was not read.
+
+In Claude Code:
+
+```
+/plugin install pq-triage --marketplace tximpa91/pq-triage
+```
+
+Before Claude Code 2.1.275, use two steps:
+
+```
+/plugin marketplace add tximpa91/pq-triage
+/plugin install pq-triage@tximpa91
+```
+
+Then ask in your own words, for example "Is this repo ready for post-quantum cryptography?"
+
+The skill runs the `pq-triage` program, so [install](#install) that too. When it is missing, the agent asks before it installs anything.
+
+Any other agent that reads skills can use it as well. A skill is a folder with a `SKILL.md` file, so copy `skills/pq-triage` into the folder your agent reads skills from. For Claude Code without the plugin, that is `.claude/skills/pq-triage/`.
 
 ## Examples
 
@@ -147,10 +172,6 @@ $ pq-triage scan api --format json
 ### Double-click on a Mac
 
 Clone this repo and double-click `check.command`. It asks for a website or a folder and saves the answer in `last-result.txt`. It uses the installed `pq-triage`, or builds one with Rust the first time.
-
-### Use it from an agent
-
-[SKILL.md](SKILL.md) turns it into an agent skill. Copy that file to `.claude/skills/pq-triage/`. It tells the agent to run the scan, open each finding and read the code around it before reporting, and to say what was not read.
 
 ## How it works
 

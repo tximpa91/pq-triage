@@ -12,13 +12,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: The tag must match the version in Cargo.toml
+      - name: The tag must match the version in Cargo.toml and in the plugin
         env:
           TAG: ${{ github.ref_name }}
         run: |
           version=$(cargo metadata --locked --no-deps --format-version 1 | jq -r '.packages[0].version')
-          if [ "v$version" != "$TAG" ]; then
-            echo "::error::The tag is $TAG, but Cargo.toml says version $version."
+          plugin=$(jq -r .version .claude-plugin/plugin.json)
+          if [ "v$version" != "$TAG" ] || [ "$plugin" != "$version" ]; then
+            echo "::error::The tag is $TAG, Cargo.toml says $version and plugin.json says $plugin."
             exit 1
           fi
   build:
